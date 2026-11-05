@@ -1,0 +1,73 @@
+/* Цвета: тёмная тема по умолчанию */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --map-land: #303a4f;
+  --map-building: #46587e;
+  --map-building-active: #6384cc;
+  --map-road: #232b3a;
+  --map-label: #e4e9f2;
+  --map-courtline: rgba(255, 255, 255, 0.08);
+
+  --glass-bg: rgba(36, 42, 60, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --veil: rgba(22, 28, 44, 0.3);
+
+  --text: #f3f5fa;
+  --text-secondary: #aab3c5;
+  --line: rgba(255, 255, 255, 0.1);
+  --fill: rgba(255, 255, 255, 0.09);
+  --fill-hover: rgba(255, 255, 255, 0.14);
+  --fill-active: rgba(255, 255, 255, 0.18);
+
+  --selected: #2a6bd8;
+  --accent: #6faeff;
+  --warning: #ffb066;
+  --warning-bg: rgba(255, 160, 64, 0.2);
+
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --map-land: #e9e7e1;
+  --map-building: #cbc8d2;
+  --map-building-active: #8ea8e6;
+  --map-road: #ffffff;
+  --map-label: #3a3f4c;
+  --map-courtline: rgba(0, 0, 0, 0.08);
+
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --veil: rgba(255, 255, 255, 0.28);
+
+  --text: #1d1d1f;
+  --text-secondary: #5a5e67;
+  --line: rgba(0, 0, 0, 0.09);
+  --fill: rgba(0, 0, 0, 0.06);
+  --fill-hover: rgba(0, 0, 0, 0.09);
+  --fill-active: rgba(0, 0, 0, 0.09);
+
+  --selected: #1f66db;
+  --accent: #0a5fd0;
+  --warning: #a64800;
+  --warning-bg: rgba(255, 150, 40, 0.22);
+
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* Не зависит от темы: скругления, анимации, шрифт */
+:root {
+  --radius-pill: 999px;
+  --radius-group: 28px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-page: 0.32s;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inner', system-ui,
+    sans-serif;
+}
