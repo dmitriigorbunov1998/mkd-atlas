@@ -46,6 +46,8 @@ npm run dev
 | `npm run typecheck`    | Run the TypeScript compiler         |
 | `npm run format`       | Format code with Prettier           |
 | `npm run format:check` | Check formatting                    |
+| `npm run test`         | Check testing                       |
+| `npm run test:watch`   | Check watch testing                 |
 
 ## Notes
 
