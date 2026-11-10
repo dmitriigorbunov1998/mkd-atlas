@@ -1,16 +1,18 @@
-import type { AnchorHTMLAttributes } from 'react';
+import { NavLink, type NavLinkProps } from 'react-router';
 import { classNames } from '../../utils/classNames';
 import styles from './NavTab.module.css';
 
-type NavTabProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  active?: boolean;
+type NavTabProps = Omit<NavLinkProps, 'className'> & {
+  className?: string;
 };
 
-export function NavTab({ active = false, className, ...rest }: NavTabProps) {
+export function NavTab({ className, ...rest }: NavTabProps) {
   return (
-    <a
-      aria-current={active ? 'page' : undefined}
-      className={classNames(styles.tab, active && styles.active, className)}
+    <NavLink
+      end
+      className={({ isActive }) =>
+        classNames(styles.tab, isActive && styles.active, className)
+      }
       {...rest}
     />
   );

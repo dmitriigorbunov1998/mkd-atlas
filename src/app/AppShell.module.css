@@ -1,0 +1,41 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  --glass-radius: var(--radius-pill);
+
+  display: inline-flex;
+  gap: 2px;
+  max-width: min(100%, 640px);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.actions {
+  --glass-radius: var(--radius-pill);
+
+  display: inline-flex;
+  padding: 4px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+}

@@ -1,0 +1,45 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import App from './App';
+
+function renderAt(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe('App routing', () => {
+  it('shows the scheme section on the root path', () => {
+    renderAt('/');
+
+    expect(screen.getByRole('heading', { name: 'Схема' })).toBeInTheDocument();
+  });
+
+  it('shows the section that matches the path', () => {
+    renderAt('/staff');
+
+    expect(
+      screen.getByRole('heading', { name: 'Персонал' }),
+    ).toBeInTheDocument();
+  });
+
+  it('marks the tab of the current section as active', () => {
+    renderAt('/staff');
+
+    expect(screen.getByRole('link', { name: 'Персонал' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('shows a not found page for an unknown path', () => {
+    renderAt('/nowhere');
+
+    expect(
+      screen.getByRole('heading', { name: 'Страница не найдена' }),
+    ).toBeInTheDocument();
+  });
+});
