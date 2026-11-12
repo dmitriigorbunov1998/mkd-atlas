@@ -39,7 +39,7 @@
   --map-label: #3a3f4c;
   --map-courtline: rgba(0, 0, 0, 0.08);
 
-  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(0, 0, 0, 0.08);
   --veil: rgba(255, 255, 255, 0.28);
 
@@ -68,6 +68,6 @@
   --duration-page: 0.32s;
 
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inner', system-ui,
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui,
     sans-serif;
 }
