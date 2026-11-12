@@ -1,21 +1,13 @@
-import { useState } from 'react';
 import { Outlet } from 'react-router';
 import { CircleButton } from '../components/CircleButton/CircleButton';
 import { GlassPanel } from '../components/GlassPanel/GlassPanel';
 import { NavTab } from '../components/NavTab/NavTab';
 import styles from './AppShell.module.css';
 import { NAV_ITEMS } from './navigation';
-
-type Theme = 'dark' | 'light';
+import { useTheme } from '../theme/useTheme';
 
 export function AppShell() {
-  const [theme, setTheme] = useState<Theme>('dark');
-
-  function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-  }
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className={styles.shell}>
