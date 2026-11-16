@@ -12,6 +12,12 @@ function renderAt(path: string) {
 }
 
 describe('App routing', () => {
+  it('shows the list of houses in the МКД section', async () => {
+    renderAt('/houses');
+
+    expect(await screen.findByText('Корпус 1')).toBeInTheDocument();
+  });
+
   it('shows the scheme section on the root path', () => {
     renderAt('/');
 
