@@ -1,7 +1,13 @@
+import type { ReactElement } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppShell } from './app/AppShell';
 import { NAV_ITEMS } from './app/navigation';
+import { HousesPage } from './pages/HousesPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+
+const PAGE_BY_PATH: Record<string, ReactElement> = {
+  '/houses': <HousesPage />,
+};
 
 export default function App() {
   return (
@@ -11,7 +17,7 @@ export default function App() {
           <Route
             key={path}
             path={path}
-            element={<PlaceholderPage title={label} />}
+            element={PAGE_BY_PATH[path] ?? <PlaceholderPage title={label} />}
           />
         ))}
         <Route
