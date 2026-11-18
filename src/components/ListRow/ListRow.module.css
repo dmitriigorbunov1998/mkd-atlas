@@ -8,6 +8,25 @@
   color: var(--text);
 }
 
+.interactive {
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.interactive:hover {
+  background: var(--fill-hover);
+}
+
+.interactive:active {
+  transform: scale(0.98);
+}
+
+.interactive:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .icon {
   flex: none;
   display: flex;
@@ -32,4 +51,10 @@
 .subtitle {
   color: var(--text-secondary);
   font-size: 12px;
+}
+
+.chevron {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 20px;
 }
