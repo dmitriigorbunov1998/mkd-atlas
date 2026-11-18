@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import userEvent from '@testing-library/user-event';
 
 function renderAt(path: string) {
   render(
@@ -58,6 +59,17 @@ describe('App routing', () => {
     );
     expect(
       await screen.findByRole('heading', { name: 'Корпус 1' }),
+    ).toBeInTheDocument();
+  });
+
+  it('opens a house from the list', async () => {
+    const user = userEvent.setup();
+    renderAt('/houses');
+
+    await user.click(await screen.findByRole('link', { name: /Корпус 2/ }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Корпус 2' }),
     ).toBeInTheDocument();
   });
 });
