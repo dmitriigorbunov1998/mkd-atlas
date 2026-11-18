@@ -48,4 +48,16 @@ describe('App routing', () => {
       screen.getByRole('heading', { name: 'Страница не найдена' }),
     ).toBeInTheDocument();
   });
+
+  it('keeps the МКД tab active on a house page', async () => {
+    renderAt('/houses/h1');
+
+    expect(screen.getByRole('link', { name: 'МКД' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(
+      await screen.findByRole('heading', { name: 'Корпус 1' }),
+    ).toBeInTheDocument();
+  });
 });

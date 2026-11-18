@@ -36,7 +36,7 @@ describe('ListRow', () => {
 
     expect(screen.getByRole('link', { name: /Корпус 1/ })).toHaveAttribute(
       'href',
-      '/houses/h1'
+      '/houses/h1',
     );
   });
 

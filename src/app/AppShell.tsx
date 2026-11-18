@@ -15,7 +15,7 @@ export function AppShell() {
         <nav aria-label="Разделы">
           <GlassPanel className={styles.tabs}>
             {NAV_ITEMS.map(({ path, label }) => (
-              <NavTab key={path} to={path}>
+              <NavTab key={path} to={path} end={path === '/'}>
                 {label}
               </NavTab>
             ))}

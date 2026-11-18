@@ -11,7 +11,9 @@
 .interactive {
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration-fast), transform var(--duration-fast);
+  transition:
+    background-color var(--duration-fast),
+    transform var(--duration-fast);
 }
 
 .interactive:hover {
