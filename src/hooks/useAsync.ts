@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react';
+
 export type AsyncState<T> =
   | { status: 'loading' }
   | { status: 'error'; error: Error }
   | { status: 'success'; data: T };
 
+type Result<T> = {
+  load: () => Promise<T>;
+  state: AsyncState<T>;
+};
+
+const LOADING: AsyncState<never> = { status: 'loading' };
+
+function toError(value: unknown): Error {
+  return value instanceof Error ? value : new Error(String(value));
+}
+
 export function useAsync<T>(load: () => Promise<T>): AsyncState<T> {
-  const [state, setState] = useState<AsyncState<T>>({ status: 'loading' });
+  const [result, setResult] = useState<Result<T> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -13,14 +25,14 @@ export function useAsync<T>(load: () => Promise<T>): AsyncState<T> {
     load().then(
       (data) => {
         if (!cancelled) {
-          setState({ status: 'success', data });
+          setResult({ load, state: { status: 'success', data } });
         }
       },
       (error: unknown) => {
         if (!cancelled) {
-          setState({
-            status: 'error',
-            error: error instanceof Error ? error : new Error(String(error)),
+          setResult({
+            load,
+            state: { status: 'error', error: toError(error) },
           });
         }
       },
@@ -31,5 +43,9 @@ export function useAsync<T>(load: () => Promise<T>): AsyncState<T> {
     };
   }, [load]);
 
-  return state;
+  if (result === null || result.load !== load) {
+    return LOADING;
+  }
+
+  return result.state;
 }

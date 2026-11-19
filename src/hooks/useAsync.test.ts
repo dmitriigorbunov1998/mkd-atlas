@@ -45,4 +45,23 @@ describe('useAsync', () => {
       error: new Error('oops'),
     });
   });
+
+  it('goes back to loading and loads again when the function changes', async () => {
+    const first = () => Promise.resolve('first');
+    const second = () => Promise.resolve('second');
+    const { result, rerender } = renderHook(({ load }) => useAsync(load), {
+      initialProps: { load: first },
+    });
+
+    await waitFor(() => {
+      expect(result.current).toEqual({ status: 'success', data: 'first' });
+    });
+
+    rerender({ load: second });
+
+    expect(result.current).toEqual({ status: 'loading' });
+    await waitFor(() => {
+      expect(result.current).toEqual({ status: 'success', data: 'second' });
+    });
+  });
 });

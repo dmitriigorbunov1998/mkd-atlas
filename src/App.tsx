@@ -4,6 +4,7 @@ import { AppShell } from './app/AppShell';
 import { NAV_ITEMS } from './app/navigation';
 import { HousesPage } from './pages/HousesPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { HouseDetailPage } from './pages/HouseDetailsPage';
 
 const PAGE_BY_PATH: Record<string, ReactElement> = {
   '/houses': <HousesPage />,
@@ -20,6 +21,7 @@ export default function App() {
             element={PAGE_BY_PATH[path] ?? <PlaceholderPage title={label} />}
           />
         ))}
+        <Route path="/houses/:houseId" element={<HouseDetailPage />} />
         <Route
           path="*"
           element={<PlaceholderPage title="Страница не найдена" />}

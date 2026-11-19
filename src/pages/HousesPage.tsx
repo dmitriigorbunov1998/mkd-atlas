@@ -32,6 +32,7 @@ export function HousesPage() {
               icon="🏢"
               title={house.name}
               subtitle={`${house.floors} ${pluralize(house.floors, FLOORS)} · ${house.entrances} ${pluralize(house.entrances, ENTRANCES)}`}
+              to={`/houses/${house.id}`}
             />
           ))}
         </ListGroup>
