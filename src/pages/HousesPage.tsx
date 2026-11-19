@@ -14,7 +14,7 @@ export function HousesPage() {
 
   return (
     <GlassPanel className={styles.page}>
-      <h1 className={styles.title}></h1>
+      <h1 className={styles.title}>МКД</h1>
 
       {state.status === 'loading' && <p className={styles.hint}>Загрузка...</p>}
 
