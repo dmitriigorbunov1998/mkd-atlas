@@ -5,9 +5,11 @@ import { NAV_ITEMS } from './app/navigation';
 import { HousesPage } from './pages/HousesPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { HouseDetailPage } from './pages/HouseDetailsPage';
+import { StaffPage } from './pages/StaffPage';
 
 const PAGE_BY_PATH: Record<string, ReactElement> = {
   '/houses': <HousesPage />,
+  '/staff': <StaffPage />,
 };
 
 export default function App() {
