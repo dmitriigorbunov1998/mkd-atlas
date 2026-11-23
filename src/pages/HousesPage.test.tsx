@@ -38,4 +38,10 @@ describe('HousesPage', () => {
       await screen.findByRole('link', { name: /Корпус 1/ }),
     ).toHaveAttribute('href', '/houses/h1');
   });
+
+  it('shows the section title', () => {
+    renderPage();
+
+    expect(screen.getByRole('heading', { name: 'МКД' })).toBeInTheDocument();
+  });
 });

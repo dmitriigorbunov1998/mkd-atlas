@@ -1,5 +1,4 @@
-import { GlassPanel } from '../components/GlassPanel/GlassPanel';
-import styles from './PlaceholderPage.module.css';
+import { PageHint, PagePanel, PageTitle } from '../components/Page/Page';
 
 type PlaceholderPageProps = {
   title: string;
@@ -7,9 +6,9 @@ type PlaceholderPageProps = {
 
 export function PlaceholderPage({ title }: PlaceholderPageProps) {
   return (
-    <GlassPanel className={styles.page}>
-      <h1 className={styles.title}>{title}</h1>
-      <p className={styles.hint}>Раздел в разработке</p>
-    </GlassPanel>
+    <PagePanel>
+      <PageTitle>{title}</PageTitle>
+      <PageHint>Раздел в разработке</PageHint>
+    </PagePanel>
   );
 }
