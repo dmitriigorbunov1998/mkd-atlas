@@ -1,12 +1,16 @@
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router';
-import { GlassPanel } from '../components/GlassPanel/GlassPanel';
+import { useParams } from 'react-router';
 import { ListGroup } from '../components/ListGroup/ListGroup';
 import { ListRow } from '../components/ListRow/ListRow';
+import {
+  BackLink,
+  PageHint,
+  PagePanel,
+  PageTitle,
+} from '../components/Page/Page';
 import { getHouse } from '../data/api';
 import { useAsync } from '../hooks/useAsync';
 import { pluralize } from '../utils/pluralize';
-import styles from './HouseDetailsPage.module.css';
 
 const FLOORS = ['этаж', 'этажа', 'этажей'] as const;
 const ENTRANCES = ['подъезд', 'подъезда', 'подъездов'] as const;
@@ -18,27 +22,23 @@ export function HouseDetailPage() {
   const house = state.status === 'success' ? state.data : undefined;
 
   return (
-    <GlassPanel className={styles.page}>
-      <Link to="/houses" className={styles.back}>
-        ‹ Все дома
-      </Link>
+    <PagePanel>
+      <BackLink to="/houses">Все дома</BackLink>
 
-      {state.status === 'loading' && <p className={styles.hint}>Загрузка…</p>}
+      {state.status === 'loading' && <PageHint>Загрузка…</PageHint>}
 
       {state.status === 'error' && (
-        <p role="alert" className={styles.hint}>
-          Не удалось загрузить дом
-        </p>
+        <PageHint role="alert">Не удалось загрузить дом</PageHint>
       )}
 
       {state.status === 'success' && !house && (
-        <p className={styles.hint}>Дом не найден</p>
+        <PageHint>Дом не найден</PageHint>
       )}
 
       {house && (
         <>
-          <h1 className={styles.title}>{house.name}</h1>
-          <p className={styles.address}>{house.address}</p>
+          <PageTitle>{house.name}</PageTitle>
+          <PageHint>{house.address}</PageHint>
           <ListGroup>
             <ListRow
               icon="🏢"
@@ -53,6 +53,6 @@ export function HouseDetailPage() {
           </ListGroup>
         </>
       )}
-    </GlassPanel>
+    </PagePanel>
   );
 }
