@@ -22,3 +22,14 @@ export async function getStaffForHouse(houseId: string): Promise<Staff[]> {
 export async function getServices(): Promise<Service[]> {
   return services;
 }
+
+export async function getStaffMember(id: string): Promise<Staff | undefined> {
+  return staff.find((person) => person.id === id);
+}
+
+export async function getHousesForStaff(staffId: string): Promise<House[]> {
+  const member = staff.find((person) => person.id === staffId);
+  if (!member) return [];
+
+  return houses.filter((house) => member.houseIds.includes(house.id));
+}
