@@ -6,6 +6,7 @@ import { HousesPage } from './pages/HousesPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { HouseDetailPage } from './pages/HouseDetailsPage';
 import { StaffPage } from './pages/StaffPage';
+import { StaffDetailsPage } from './pages/StaffDetailsPage.tsx';
 
 const PAGE_BY_PATH: Record<string, ReactElement> = {
   '/houses': <HousesPage />,
@@ -24,6 +25,7 @@ export default function App() {
           />
         ))}
         <Route path="/houses/:houseId" element={<HouseDetailPage />} />
+        <Route path="/staff/:staffId" element={<StaffDetailsPage />} />
         <Route
           path="*"
           element={<PlaceholderPage title="Страница не найдена" />}

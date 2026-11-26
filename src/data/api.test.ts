@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   getHouse,
   getHouses,
+  getHousesForStaff,
   getServices,
   getStaff,
   getStaffForHouse,
+  getStaffMember,
 } from './api';
 
 describe('data api', () => {
@@ -45,5 +47,35 @@ describe('data api', () => {
     const services = await getServices();
 
     expect(services.length).toBeGreaterThan(0);
+  });
+});
+
+describe('getStaffMember', () => {
+  it('returns the staff member by id', async () => {
+    const [first] = await getStaff();
+    if (!first) throw new Error('mock staff is empty');
+
+    expect(await getStaffMember(first.id)).toEqual(first);
+  });
+
+  it('returns undefined for an unknown id', async () => {
+    expect(await getStaffMember('unknown')).toBeUndefined();
+  });
+});
+
+describe('getHousesForStaff', () => {
+  it('returns the houses assigned to the staff member', async () => {
+    const [first] = await getStaff();
+    if (!first) throw new Error('mock staff is empty');
+
+    const houses = await getHousesForStaff(first.id);
+
+    expect(houses.map((house) => house.id).sort()).toEqual([
+      ...first.houseIds.sort(),
+    ]);
+  });
+
+  it('returns an empty list for an unknown id', async () => {
+    expect(await getHousesForStaff('unknown')).toEqual([]);
   });
 });
