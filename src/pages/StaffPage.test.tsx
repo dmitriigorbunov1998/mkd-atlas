@@ -13,7 +13,7 @@ function renderPage() {
   );
 }
 
-describe('HousesPage', () => {
+describe('StaffPage', () => {
   it('shows the section title', () => {
     renderPage();
     expect(
