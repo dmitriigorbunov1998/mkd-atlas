@@ -2,7 +2,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { render, screen } from '@testing-library/react';
 import { StaffDetailsPage } from './StaffDetailsPage';
 import { describe, expect, it } from 'vitest';
-import { getStaff } from '../data/api';
+import { getHousesForStaff, getStaff } from '../data/api';
 
 function renderAt(path: string) {
   render(
@@ -43,5 +43,18 @@ describe('StaffDetailsPage', () => {
       'href',
       '/staff',
     );
+  });
+
+  it('shows the assigned houses as links', async () => {
+    const [first] = await getStaff();
+    if (!first) throw new Error('mock staff is empty');
+    const houses = await getHousesForStaff(first.id);
+
+    renderAt(`/staff/${first.id}`);
+
+    for (const house of houses) {
+      const link = (await screen.findByText(house.name)).closest('a');
+      expect(link).toHaveAttribute('href', `/houses/${house.id}`);
+    }
   });
 });
