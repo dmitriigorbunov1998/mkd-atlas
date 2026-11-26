@@ -61,7 +61,7 @@
 /* Не зависит от темы: скругления, анимации, шрифт */
 :root {
   --radius-pill: 999px;
-  --radius-group: 28px;
+  --radius-group: 16px;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 0.2s;
