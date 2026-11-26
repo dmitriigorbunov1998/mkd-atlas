@@ -28,6 +28,7 @@ export function StaffPage() {
                 icon="👤"
                 title={person.name}
                 subtitle={`${person.role} · ${housesCount} ${pluralize(person.houseIds.length, ['дом', 'дома', 'домов'])}`}
+                to={`/staff/${person.id}`}
               />
             );
           })}
